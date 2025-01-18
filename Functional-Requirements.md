@@ -1,49 +1,48 @@
-- Default user should be able to open app and see Posting Ads for:
-	- Category
-		- Fashion (Filter for Clothes, Shoes, Socks, Belt, Bags, Others)
-			- Men
-			- Women
-			- Kids
-			- Other
-		- Furniture 
-			- Sofa
-			- Dining
-			- Decor
-			- Kitchen
-			- Bathroom
-			- Bedroom
-			- Garden
-			- Other
-		- Properties(Filter based on Rent or Sale, Type(Flats/Apartment, House/Villa, Farm), BHK, Bathroom, Furnishing)
-			- Commercial
-			- Residence
-			- PG & Guest House
-			- Lands & Plot
-			- Other
-		- Electronics & Appliances (Filter based on brand,)
-			- Mobile phones
-			- Tablets
-			- Laptops
-			- Computer
-			- Computer Accessories
-			- Modem
-			- TV
-			- Fridge
-			- Camera
-			- Air Conditioner
-			- Washing Machine
-			- Kitchen Appliances
-			- Other Electronics
-		- Vehicle(Filter based on Brand, Year, Fuel, Transmission, Km, No of Owners)
-			- Cars
-			- Bikes
-			- Scooters
-			- Bicyles
-			- Parts
-			- Other
+- Default user should be able to open app and see Posting Ads for the following categories:
+	- Fashion (Filter for Clothes, Shoes, Socks, Belt, Bags, Others)
+		- Men
+		- Women
+		- Kids
+		- Other
+	- Furniture 
+		- Sofa
+		- Dining
+		- Decor
+		- Kitchen
+		- Bathroom
+		- Bedroom
+		- Garden
+		- Other
+	- Properties(Filter based on Rent or Sale, Type(Flats/Apartment, House/Villa, Farm), BHK, Bathroom, Furnishing)
+		- Commercial
+		- Residence
+		- PG & Guest House
+		- Lands & Plot
+		- Other
+	- Electronics & Appliances (Filter based on brand,)
+		- Mobile phones
+		- Tablets
+		- Laptops
+		- Computer
+		- Computer Accessories
+		- TV
+		- Fridge
+		- Camera
+		- Air Conditioner
+		- Washing Machine
+		- Kitchen Appliances
+		- Other Electronics
+	- Vehicle(Filter based on Brand, Year, Fuel, Transmission, Km, No of Owners)
+		- Cars
+		- Bikes
+		- Scooters
+		- Bicyles
+		- Parts
+		- Other
 		- Other	
 		
 - Both Buyers and Sellers can setup a profile.
+
 - Sellers 
 	- Can post a listing with single category.
 	- Can post listings with multiple categories.
@@ -58,10 +57,9 @@
 		- Category
 			- Search based on Sub Category
 				- Sub filters
-
 		- Ad Title
 - Pricing
 	- We can start with setting standard nominal price for each listing per period(week, month, year)
 	- Example 500 per week, 1200 for month, 5000 for 6 months, 9000 for year.
-	- For Features Listing we can add additional 1000 to appear in top searches.
+	- For Features Listing we can add additional 1000 bucks to appear in top searches.
 	
