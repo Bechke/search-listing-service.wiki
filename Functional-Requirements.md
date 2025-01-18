@@ -1,4 +1,3 @@
-Functional Requirements
 - Default user should be able to open app and see Posting Ads for:
 	- Category
 		- Fashion (Filter for Clothes, Shoes, Socks, Belt, Bags, Others)
