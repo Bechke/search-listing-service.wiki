@@ -1,4 +1,4 @@
-- User registration should be captured by keycloak starting with 'Signing in with Google.
+- User registration should be captured by keycloak starting with Signing in with Google.
 - After registration, they provide a location.
   - Mandatory: Location (Default it to city)
 - Have to look into clustering options after configuring the first time setup.   
