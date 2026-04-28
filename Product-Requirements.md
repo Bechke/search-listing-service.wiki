@@ -1,241 +1,376 @@
-# Bechke – Product Requirements
+# Bechke – Product & System Requirements Document
 
-## 1. User Types & Profiles
-
-### User Types
-- Guest (default user)
-- Buyer
-- Seller
-- Business User (organization-based sellers)
-- Admin / Staff
-
-### Capabilities
-- Guest users can browse and search listings without login
-- Buyers & Sellers can:
-  - Create and manage profiles
-  - Save preferences (future scope)
-
-### Business Users
-- Organization-based accounts with:
-  - Multiple users (RBAC: Owner, Staff)
-  - Centralized listing and subscription management
+## Overview
+Bechke is a marketplace platform (mobile + web) enabling users to buy and sell items across multiple categories such as fashion, furniture, properties, electronics, and vehicles. The platform supports individual sellers, business users, subscriptions, payments, messaging, and admin moderation.
 
 ---
 
-## 2. Listings & Categories
+# 1. Goals
 
-### Categories
+## 1.1 Business Goals
+- Enable seamless buying and selling experience
+- Monetize via listings and subscriptions
+- Support both individual and business sellers
+- Build scalable and low-cost platform
 
-#### Fashion
-- Subcategories:
-  - Clothes, Shoes, Socks, Belt, Bags, Others
+## 1.2 Technical Goals
+- Modular and scalable architecture
+- Low infrastructure cost (MVP-first approach)
+- High availability and observability
+- Secure payment and user data handling
+
+---
+
+# 2. User Types
+
+- Guest User
+- Buyer
+- Seller
+- Business User (Organization-based)
+- Admin / Staff
+
+---
+
+# 3. User Capabilities
+
+## 3.1 Guest
+- Browse listings
+- Search listings
+- View listing details
+
+## 3.2 Buyer
+- Create profile
+- Search and filter listings
+- View seller listings
+- Initiate chat (with consent)
+
+## 3.3 Seller
+- Create profile
+- Post listings
+- Manage listings
+- Subscribe to plans
+
+## 3.4 Business User
+- Create organization
+- Add/manage team members (RBAC: Owner, Staff)
+- Bulk/manage listings
+- Subscription management
+
+## 3.5 Admin
+- Approve/reject listings
+- Monitor payments
+- Manage platform activity
+
+---
+
+# 4. Listings & Categories
+
+## 4.1 Categories
+
+### Fashion
+- Subcategories: Clothes, Shoes, Socks, Belt, Bags, Others
+- Filters: Men, Women, Kids, Other
+
+### Furniture
+- Sofa, Dining, Decor, Kitchen, Bathroom, Bedroom, Garden, Other
+
+### Properties
+- Commercial, Residence, PG & Guest House, Lands & Plot
 - Filters:
-  - Men / Women / Kids / Other
+  - Rent / Sale
+  - Type (Flat/Apartment, House/Villa, Farm)
+  - BHK, Bathrooms, Furnishing
 
-#### Furniture
-- Subcategories:
-  - Sofa, Dining, Decor, Kitchen, Bathroom, Bedroom, Garden, Other
+### Electronics & Appliances
+- Mobile Phones, Tablets, Laptops, Computers, Accessories
+- TV, Fridge, Camera, AC, Washing Machine, Kitchen Appliances
+- Filter: Brand
 
-#### Properties
-- Subcategories:
-  - Commercial, Residence, PG & Guest House, Lands & Plot, Other
-- Filters:
-  - Rent / Sale  
-  - Type (Flat/Apartment, House/Villa, Farm)  
-  - BHK, Bathrooms, Furnishing  
-
-#### Electronics & Appliances
-- Subcategories:
-  - Mobile Phones, Tablets, Laptops, Computers, Accessories, TV, Fridge, Camera, AC, Washing Machine, Kitchen Appliances, Others
-- Filters:
-  - Brand
-
-#### Vehicles
-- Subcategories:
-  - Cars, Bikes, Scooters, Bicycles, Parts, Others
+### Vehicles
+- Cars, Bikes, Scooters, Bicycles, Parts, Others
 - Filters:
   - Brand, Year, Fuel, Transmission, KM Driven, Ownership
 
 ---
 
-### Listing Capabilities
-- Sellers can:
-  - Post listings under single or multiple categories
-  - Add images, description, and pricing
-
-### Listing Fields
+## 4.2 Listing Requirements
+Each listing must include:
 - Title
 - Description
 - Category & Subcategory
-- Location
-- Price (optional depending on category)
-
-### Listing Lifecycle
-
----
-
-## 3. Search & Discovery
-
-### Buyer Capabilities
-- View individual listings
-- View all listings from a seller
-
-### Search Filters
-- Location:
-  - Country, City, Neighbourhood
-- Category:
-  - Subcategory-based filtering
-- Keyword:
-  - Ad title / description
-
-### Enhancements (Future Scope)
-- Sorting:
-  - Latest, Price, Popularity
-- AI-based recommendations
+- Location (Country, City, Neighbourhood)
+- Price (optional for some categories)
+- Images
 
 ---
 
-## 4. Pricing & Monetization
+## 4.3 Listing Lifecycle
+Draft → Submitted → Payment Pending → Payment Completed → Admin Approval → Published → Expired
 
-### Listing Pricing (Initial)
+---
+
+# 5. Search & Discovery
+
+## 5.1 Filters
+- Location (Country, City, Neighbourhood)
+- Category & Subcategory
+- Keyword (Title/Description)
+
+## 5.2 Sorting
+- Latest
+- Price
+- Popularity (future)
+
+## 5.3 Approach
+- MVP: DB-based filtering with indexes
+- Phase 2: Elasticsearch/OpenSearch
+
+---
+
+# 6. Pricing & Monetization
+
+## 6.1 Listing Pricing
 - Weekly: ₹500
 - Monthly: ₹1200
 - 6 Months: ₹5000
 - Yearly: ₹9000
 
-### Featured Listings
-- Additional fee: ₹1000
-- Benefits:
-  - Higher visibility
-  - Top search placement
+## 6.2 Featured Listings
+- Additional ₹1000
+- Higher ranking in search results
+
+## 6.3 Pricing Strategy
+- Configurable via admin panel (DB-driven)
+- No hardcoding
 
 ---
 
-## 5. Subscription Plans
+# 7. Subscription Plans
 
-### User Segments
+## 7.1 User Segments
 - Premium Users
 - Business Users
 
-### Plans
+## 7.2 Plans
 - Weekly
 - Monthly
 
-### Benefits
-- Free or discounted listings
+## 7.3 Benefits
+- Discounted/free listings
 - Featured listings included
 - Higher posting limits
 
----
-
-## 6. Payment System
-- Support:
-  - UPI, Cards, Net Banking
-
-### Features
-- Subscription payments
-- Listing payments
-- Invoice/receipt generation
-- Payment status tracking
-- Webhook handling
+## 7.4 Approach
+- Store plans in DB
+- Attach to user/org
+- Cron jobs for expiry and renewal reminders
 
 ---
 
-## 7. Notification System
+# 8. Payment System
 
-### Channels
+## 8.1 Supported Methods
+- UPI
+- Cards
+- Net Banking
+
+## 8.2 Flow
+1. Create payment order
+2. User completes payment
+3. Payment gateway sends webhook
+4. System updates payment status
+5. Trigger events (notifications, listing activation)
+
+## 8.3 Requirements
+- Always rely on webhook confirmation
+- Store transaction ID and receipt
+- Handle retries and failures
+
+## 8.4 Recommended Providers
+- Razorpay (India-focused)
+- Stripe (optional)
+
+---
+
+# 9. Notification System
+
+## 9.1 Channels
 - Email
 - WhatsApp
-- In-app notifications
+- In-app
 
-### Events
+## 9.2 Events
 - Ad published
-- Payment confirmation
+- Payment success/failure
 - Subscription updates
 - Admin approval/rejection
 
----
-
-## 8. Messaging System (Buyer ↔ Seller)
-- Chat enabled only after mutual consent
-
-### Features
-- Real-time messaging
-- 30-day message retention (auto-delete)
-
-### Optional Enhancements
-- Spam reporting
-- Read receipts
+## 9.3 Approach
+- Event-driven system
+- Notification service processes events
+- Retry mechanism for failures
+- Template-based messages
 
 ---
 
-## 9. Admin & Moderation System
+# 10. Messaging System
 
-### Capabilities
+## 10.1 Features
+- Buyer ↔ Seller chat
+- Enabled only after mutual consent
+- Message retention: 30 days
+
+## 10.2 Approach
+- MVP: Polling-based chat
+- Phase 2: WebSocket-based real-time chat
+- DB with TTL (auto-delete messages)
+
+---
+
+# 11. Admin System
+
+## 11.1 Capabilities
 - Admin login
-- Dashboard to:
-  - View listings
-  - Verify payment status
-  - Approve/reject ads
+- Dashboard for:
+  - Pending listings
+  - Payment verification
+  - Approvals/rejections
 
-### Workflow
+## 11.2 Workflow
+Listing Submitted → Payment Verified → Admin Approval → Published
 
-### Requirements
-- Audit logs
-- Notification for pending approvals
+## 11.3 Requirements
+- Audit logs (who approved/rejected)
+- Notifications for pending actions
 - Search & filtering
 
 ---
 
-## 10. Monitoring & Reliability
+# 12. Business User Management
 
-### Observability
-- Centralized logging
-- Distributed tracing
+## 12.1 Features
+- Organization creation
+- Invite users
+- Assign roles (Owner, Staff)
 
-### Alerts
-- Application failures
+## 12.2 Data Model
+Organization → Users → Listings → Subscriptions
+
+---
+
+# 13. System Architecture
+
+## 13.1 Approach
+- Start with Modular Monolith (MVP)
+- Move to microservices as scale increases
+
+## 13.2 Core Modules
+- User Service
+- Listing Service
+- Payment Service
+- Notification Service
+- Chat Service
+- Admin Service
+
+## 13.3 API Gateway
+- Central entry point
+- Handles auth, routing, rate limiting
+
+---
+
+# 14. Monitoring & Observability
+
+## 14.1 Logging
+- Centralized logging system
+
+## 14.2 Metrics
+- Application metrics
+- Payment success/failure rates
+
+## 14.3 Alerts
+- System crashes
 - Payment failures
 - Notification failures
 
-### SRE
-- SLA/SLO definition
-- Health checks
+## 14.4 Tools (Suggested)
+- Prometheus + Grafana
+- ELK Stack / Cloud Logging
 
 ---
 
-## 11. Deployment & Infrastructure
+# 15. Deployment & Infrastructure
 
-### Cloud Options
-- AWS
-- GCP
+## 15.1 Cloud Platforms
+- Amazon Web Services (AWS)
+- Google Cloud Platform (GCP)
 
-### Goals
-- Low-cost deployment
-- High scalability
+## 15.2 MVP Deployment
+- Single VM or serverless
+- Docker-based deployment
 
-### Approach
-- CI/CD pipelines
-- Infrastructure as Code
-- Serverless (for cost optimization)
+## 15.3 CI/CD
+Pipeline:
+Code → Build → Test → Deploy → Notify
+
+Tools:
+- GitHub Actions
 
 ---
 
-## 12. Cost Optimization
+# 16. Cost Optimization
+
 - Use free-tier services
-- Prefer managed services
-- Auto-scaling
-- Optimize storage and compute
+- Prefer serverless where possible
+- Auto-scaling enabled
+- Single-region deployment (initially)
+- Managed services over self-hosted
 
 ---
 
-## 13. Marketing & Growth
-- Partner with digital marketing agency
+# 17. Security Considerations
 
-### Channels
-- SEO / SEM
-- Social media campaigns
+- Authentication & Authorization (JWT/OAuth)
+- Secure payment handling
+- Data encryption (in transit & at rest)
+- Input validation and rate limiting
 
-### Optional
+---
+
+# 18. Marketing & Growth
+
+## 18.1 Strategy
+- Organic growth (SEO, sharing)
+- Paid ads (Google, Meta)
+
+## 18.2 Features
 - Referral system
-- Promotional credits
+- Social sharing (WhatsApp)
+
+---
+
+# 19. MVP Scope
+
+## Include
+- Listings & Categories
+- Basic Search
+- Payment Integration
+- Admin Approval
+- Email Notifications
+
+## Exclude (Phase 2)
+- WhatsApp notifications
+- Real-time chat (start simple)
+- AI recommendations
+- Advanced search (Elasticsearch)
+
+---
+
+# 20. Future Enhancements
+
+- AI-based recommendations
+- Fraud detection
+- Advanced analytics dashboard
+- Multi-language support
+- Mobile app (if starting with web)
+
+---
