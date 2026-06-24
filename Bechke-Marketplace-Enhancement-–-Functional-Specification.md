@@ -76,8 +76,41 @@ REJECTED         PUBLISHED
 RESUBMIT       SOLD / EXPIRED
 ```
 
+## Ad Lifecycle (end-to-end)
+
+```
+DRAFT  →  SUBMITTED  →  PAYMENT_PENDING  →  PAYMENT_COMPLETED
+                                                      ↓
+                                               UNDER_REVIEW
+                                              ↙           ↘
+                                         REJECTED       PUBLISHED  →  EXPIRED
+                                                                   →  SOLD (existing)
+```
+
+Existing statuses `ACTIVE`, `INACTIVE`, `DELETED` are preserved; `ACTIVE` maps to `PUBLISHED` going forward.
+---
 ---
 
+## Service Inventory
+
+| Service | Port | DB | Kafka role |
+|---|---|---|---|
+| admin-service | 9194 | MySQL | consumer + producer |
+| subscription-service | 9195 | MySQL | consumer + producer |
+| notification-service | 9196 | MySQL | consumer only |
+| admin-web | — | — | none (calls gateway APIs) |
+
+All three register with Eureka. All join `bechke-network` (external: true in their docker-compose.yml).
+
+---
+
+## Kafka Topics
+
+| Topic | Producer | Consumers |
+|---|---|---|
+| `vehicle-ads` (existing) | vehicle-service | search-listing, notification-service |
+| `ad-status-events` (new) | subscription-service, admin-service | vehicle-service, search-listing-service, notification-service |
+| `notification-events` (new) | any service | notification-service |
 # Status Definitions
 
 ## DRAFT
@@ -309,7 +342,18 @@ Buyer Messages
            ↓
 Sold / Expired
 ```
+**Seed data (V1 migration):**
+| plan_name | user_type | price_paise | duration_days | max_active_ads |
+|---|---|---|---|---|
+| WEEKLY | INDIVIDUAL | 5000 | 7 | 1 |
+| MONTHLY | INDIVIDUAL | 12000 | 30 | 1 |
+| SIX_MONTH | INDIVIDUAL | 50000 | 180 | 1 |
+| YEARLY | INDIVIDUAL | 90000 | 365 | 1 |
+| STARTER | BUSINESS | 499900 | 30 | 15 |
+| PROFESSIONAL | BUSINESS | 1299900 | 30 | 60 |
+| DEALER_PRO | BUSINESS | 2999900 | 30 | 200 |
 
+**user_subscription**
 ---
 
 # Definition of Done
