@@ -1,6 +1,6 @@
 <html>
 <body>
-<!--StartFragment--><html><head></head><body><h1>Bechke Marketplace Monetization &amp; Moderation</h1><h2>Overview</h2><p>The current Bechke platform allows users to create and publish vehicle listings immediately. There is no payment requirement, moderation process, subscription management, or seller notification system.</p><p>This initiative introduces:</p><ul><li><p>Subscription-based listing monetization</p></li><li><p>Admin review and approval workflow</p></li><li><p>Listing lifecycle management</p></li><li><p>Push and email notifications</p></li><li><p>Dealer subscription plans</p></li><li><p>Listing expiry management</p></li></ul><hr><h1>Current Marketplace Flow</h1><p>Today:</p><pre><code class="language-text">Create Listing
+<!--StartFragment--><html><h2>Overview</h2><p>The current Bechke platform allows users to create and publish vehicle listings immediately. There is no payment requirement, moderation process, subscription management, or seller notification system.</p><p>This initiative introduces:</p><ul><li><p>Subscription-based listing monetization</p></li><li><p>Admin review and approval workflow</p></li><li><p>Listing lifecycle management</p></li><li><p>Push and email notifications</p></li><li><p>Dealer subscription plans</p></li><li><p>Listing expiry management</p></li></ul><hr><h1>Current Marketplace Flow</h1><p>Today:</p><pre><code class="language-text">Create Listing
       ↓
 ACTIVE
       ↓
